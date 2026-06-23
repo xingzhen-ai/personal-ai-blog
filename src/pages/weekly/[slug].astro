@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { weeklyIssues } from '@/data/site';
+import type { WeeklyIssue } from '@/data/site';
+
+/**
+ * 为每期周报生成静态详情页。
+ *
+ * @returns Astro 静态路由列表；周报数据为空时返回空数组。
+ */
+export function getStaticPaths() {
+  return weeklyIssues.map((weekly) => ({
+    params: { slug: weekly.slug },
+    props: { weekly },
+  }));
+}
+
+type Props = {
+  weekly: WeeklyIssue;
+};
+
+const { weekly } = Astro.props;
+---
+
+<BaseLayout title={`#${weekly.issue} ${weekly.title}`} description={weekly.summary}>
+  <article class="prose">
+    <p class="eyebrow">Issue #{weekly.issue}</p>
+    <h1>{weekly.title}</h1>
+    <p class="meta">
+      <time datetime={weekly.date}>{weekly.date}</time>
+    </p>
+    {weekly.body.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</BaseLayout>

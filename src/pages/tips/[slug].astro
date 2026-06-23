@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { tips } from '@/data/site';
+import type { Tip } from '@/data/site';
+
+/**
+ * 为每条小贴士生成静态详情页。
+ *
+ * @returns Astro 静态路由列表；小贴士数据为空时返回空数组。
+ */
+export function getStaticPaths() {
+  return tips.map((tip) => ({
+    params: { slug: tip.slug },
+    props: { tip },
+  }));
+}
+
+type Props = {
+  tip: Tip;
+};
+
+const { tip } = Astro.props;
+---
+
+<BaseLayout title={tip.title} description={tip.body[0]}>
+  <article class="prose">
+    <p class="eyebrow">Tip</p>
+    <h1>{tip.title}</h1>
+    <p class="meta">
+      <time datetime={tip.date}>{tip.date}</time>
+    </p>
+    <div class="tags">
+      {tip.tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+    {tip.body.map((paragraph) => <p>{paragraph}</p>)}
+  </article>
+</BaseLayout>

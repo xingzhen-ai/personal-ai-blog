@@ -1,0 +1,37 @@
+---
+import type { Post, Tip, WeeklyIssue } from '@/data/site';
+
+type Entry = Post | WeeklyIssue | Tip;
+
+type Props = {
+  entries: Entry[];
+  basePath: string;
+  showIssue?: boolean;
+};
+
+const { entries, basePath, showIssue = false } = Astro.props;
+---
+
+<div class="article-list">
+  {
+    entries.map((entry) => (
+      <article class="article-row">
+        <div class="article-date">
+          <time datetime={entry.date}>{entry.date}</time>
+          {'issue' in entry && showIssue ? <div>Issue #{entry.issue}</div> : null}
+        </div>
+        <div>
+          <h2 class="article-title">
+            <a href={`${basePath}${entry.slug}/`}>{entry.title}</a>
+          </h2>
+          {'summary' in entry ? <p class="article-summary">{entry.summary}</p> : <p class="article-summary">{entry.body[0]}</p>}
+          {'tags' in entry ? (
+            <div class="tags">
+              {entry.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          ) : null}
+        </div>
+      </article>
+    ))
+  }
+</div>

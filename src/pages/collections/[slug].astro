@@ -1,0 +1,42 @@
+---
+import PostList from '@/components/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { collections, getPostsByCollection } from '@/data/site';
+import type { Collection } from '@/data/site';
+
+/**
+ * 为每个合集生成静态详情页。
+ *
+ * @returns Astro 静态路由列表；合集数据为空时返回空数组。
+ */
+export function getStaticPaths() {
+  return collections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+type Props = {
+  collection: Collection;
+};
+
+const { collection } = Astro.props;
+const relatedPosts = getPostsByCollection(collection.slug);
+---
+
+<BaseLayout title={collection.title} description={collection.description}>
+  <section>
+    <p class="eyebrow">Collection</p>
+    <h1 class="page-title">{collection.title}</h1>
+    <p class="page-description">{collection.description}</p>
+    <div class="tags">
+      {collection.tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-header">
+      <h2>相关文章</h2>
+    </div>
+    {relatedPosts.length > 0 ? <PostList entries={relatedPosts} basePath="/articles/" /> : <p class="page-description">这个合集还没有文章。</p>}
+  </section>
+</BaseLayout>

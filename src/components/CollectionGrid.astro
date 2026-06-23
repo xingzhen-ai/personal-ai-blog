@@ -1,0 +1,23 @@
+---
+import type { Collection } from '@/data/site';
+
+type Props = {
+  collections: Collection[];
+};
+
+const { collections } = Astro.props;
+---
+
+<div class="card-grid">
+  {
+    collections.map((collection) => (
+      <a class="collection-card" href={`/collections/${collection.slug}/`}>
+        <h3>{collection.title}</h3>
+        <p>{collection.description}</p>
+        <div class="tags">
+          {collection.tags.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+      </a>
+    ))
+  }
+</div>

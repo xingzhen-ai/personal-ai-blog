@@ -1,0 +1,16 @@
+---
+import PostList from '@/components/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { posts } from '@/data/site';
+---
+
+<BaseLayout title="文章" description="AI 编程、Agent 构建、系统提示、Vibe Coding 与高效流程文章。">
+  <section>
+    <p class="eyebrow">Articles</p>
+    <h1 class="page-title">文章</h1>
+    <p class="page-description">长文用于记录完整问题、实践路径和复盘，不追求密度堆叠，优先留下可复用的判断方法。</p>
+  </section>
+  <section class="section">
+    <PostList entries={posts} basePath="/articles/" />
+  </section>
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import CollectionGrid from '@/components/CollectionGrid.astro';
+import PostList from '@/components/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { collections, posts, siteConfig, tips, weeklyIssues } from '@/data/site';
+
+const latestWeekly = weeklyIssues[0];
+const recentPosts = posts.slice(0, 4);
+const recentTips = tips.slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">{siteConfig.tagline}</p>
+      <h1>构建 Agent、系统提示与高效流程。</h1>
+      <p class="hero-copy">
+        这里记录 AI 编程、Vibe Coding、设计转代码和个人知识系统的真实实践。目标不是追热点，而是把想法稳定地变成可以运行、可以复用、可以产生影响的作品。
+      </p>
+    </div>
+    <aside class="hero-panel">
+      <strong>当前写作方向</strong>
+      <p>Agent 工作流、系统提示、AI 调试、Cloudflare Pages、设计到代码、个人自动化。</p>
+    </aside>
+  </section>
+
+  <section class="section" aria-labelledby="latest-weekly">
+    <div class="section-header">
+      <h2 id="latest-weekly">最新周报</h2>
+      <a class="section-link" href="/weekly/">查看全部周报</a>
+    </div>
+    <article class="feature-card">
+      <div class="meta">
+        <time datetime={latestWeekly.date}>{latestWeekly.date}</time>
+        <div>Issue #{latestWeekly.issue}</div>
+      </div>
+      <div>
+        <h2 class="article-title">
+          <a href={`/weekly/${latestWeekly.slug}/`}>{latestWeekly.title}</a>
+        </h2>
+        <p class="article-summary">{latestWeekly.summary}</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" aria-labelledby="recent-articles">
+    <div class="section-header">
+      <h2 id="recent-articles">最近文章</h2>
+      <a class="section-link" href="/articles/">更多文章</a>
+    </div>
+    <PostList entries={recentPosts} basePath="/articles/" />
+  </section>
+
+  <section class="section" aria-labelledby="recent-tips">
+    <div class="section-header">
+      <h2 id="recent-tips">小贴士</h2>
+      <a class="section-link" href="/tips/">更多小贴士</a>
+    </div>
+    <div class="tip-list">
+      {
+        recentTips.map((tip) => (
+          <article class="tip-row">
+            <h2 class="article-title">
+              <a href={`/tips/${tip.slug}/`}>{tip.title}</a>
+            </h2>
+            <p>{tip.body[0]}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-collections">
+    <div class="section-header">
+      <h2 id="featured-collections">精选合集</h2>
+      <a class="section-link" href="/collections/">查看全部合集</a>
+    </div>
+    <CollectionGrid collections={collections} />
+  </section>
+</BaseLayout>

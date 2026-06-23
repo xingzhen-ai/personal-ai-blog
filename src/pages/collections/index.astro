@@ -1,0 +1,16 @@
+---
+import CollectionGrid from '@/components/CollectionGrid.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { collections } from '@/data/site';
+---
+
+<BaseLayout title="合集" description="Agent、系统提示、Vibe Coding、AI 调试、设计产品化和知识系统合集。">
+  <section>
+    <p class="eyebrow">Collections</p>
+    <h1 class="page-title">精选合集</h1>
+    <p class="page-description">合集用于把分散文章聚合成可持续阅读的主题线索，后续可以逐步扩展为系列文章。</p>
+  </section>
+  <section class="section">
+    <CollectionGrid collections={collections} />
+  </section>
+</BaseLayout>

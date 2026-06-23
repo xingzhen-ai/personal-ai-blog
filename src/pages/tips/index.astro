@@ -1,0 +1,16 @@
+---
+import PostList from '@/components/PostList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { tips } from '@/data/site';
+---
+
+<BaseLayout title="小贴士" description="提示词、Agent 调试、效率流程、设计细节和工具用法。">
+  <section>
+    <p class="eyebrow">Tips</p>
+    <h1 class="page-title">小贴士</h1>
+    <p class="page-description">短内容用于记录可以马上复用的小经验，避免每个想法都被写成长文。</p>
+  </section>
+  <section class="section">
+    <PostList entries={tips} basePath="/tips/" />
+  </section>
+</BaseLayout>

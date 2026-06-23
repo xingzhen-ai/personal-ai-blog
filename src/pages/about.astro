@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/data/site';
+---
+
+<BaseLayout title="关于" description="关于 AI 程序员与 Vibe 编码者的个人博客。">
+  <article class="prose">
+    <p class="eyebrow">About</p>
+    <h1>关于这个博客</h1>
+    <p>{siteConfig.positioning}</p>
+    <p>我关注 AI 程序员如何把想法变成真实作品：从系统提示、Agent 工作流，到设计转代码、调试复盘和个人知识系统。</p>
+    <h2>写作主题</h2>
+    <ul>
+      <li>Agent 构建实践：任务边界、工具调用、验证闭环和失败处理。</li>
+      <li>系统提示与上下文工程：提示结构、项目记忆、规则优先级和协作方式。</li>
+      <li>Vibe Coding 工作流：快速原型、持续迭代、设计和编码的连接。</li>
+      <li>AI 辅助开发与调试：从证据链定位问题，而不是依赖猜测。</li>
+      <li>高效流程与知识系统：把一次经验沉淀成可复用资产。</li>
+    </ul>
+    <h2>联系与说明</h2>
+    <p>GitHub、邮箱和社交链接后续补充。第一版不接广告代码；如果后续申请 AdSense，会先补齐正式域名、隐私政策、联系方式和足够原创内容。</p>
+  </article>
+</BaseLayout>
