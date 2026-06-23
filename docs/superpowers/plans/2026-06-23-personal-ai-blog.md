@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Blog positioning: `AI 程序员 & Vibe 编码者 | 构建 Agent、系统提示与高效流程 | 热爱设计、编码，将想法转化为影响力`.
+- Blog positioning: `星枕AI学习笔记 | 记录 AI 编程、Agent 工作流、系统提示、设计转代码和个人知识系统的真实实践`.
 - Structure may reference `fatbobman.com/zh` information architecture, but must not copy its articles, titles, visual assets, brand copy, or exact styling.
 - First version must not add login, comments, memberships, submission backend, database, or AdSense code.
 - Public utility functions and exported helpers must include concise Chinese JSDoc comments covering purpose, parameters, returns, and failure cases when relevant.

@@ -2,6 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollectionBySlug, posts } from '@/data/site';
 import type { Post } from '@/data/site';
+import { renderMarkdownToHtml, stripLeadingMarkdownTitle } from '@/utils/markdown';
+
+const markdownArticles = import.meta.glob<string>('../../content/articles/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
 /**
  * 为每篇文章生成静态详情页。
@@ -21,6 +28,8 @@ type Props = {
 
 const { post } = Astro.props;
 const collection = getCollectionBySlug(post.collection);
+const markdown = markdownArticles[`../../content/articles/${post.slug}.md`];
+const articleHtml = markdown ? renderMarkdownToHtml(stripLeadingMarkdownTitle(markdown, post.title)) : '';
 ---
 
 <BaseLayout title={post.title} description={post.summary}>
@@ -33,6 +42,6 @@ const collection = getCollectionBySlug(post.collection);
     <div class="tags">
       {post.tags.map((tag) => <span class="tag">{tag}</span>)}
     </div>
-    {post.body.map((paragraph) => <p>{paragraph}</p>)}
+    {articleHtml ? <div class="article-content" set:html={articleHtml} /> : post.body.map((paragraph) => <p>{paragraph}</p>)}
   </article>
 </BaseLayout>

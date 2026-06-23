@@ -11,17 +11,17 @@ const recentTips = tips.slice(0, 3);
 
 <BaseLayout>
   <section class="hero">
-    <div>
-      <p class="eyebrow">{siteConfig.tagline}</p>
-      <h1>构建 Agent、系统提示与高效流程。</h1>
+    <div class="hero-content">
+      <p class="eyebrow">AI 学习、编程工作流与产品化实践</p>
+      <h1>把 AI 工具用成可复用的学习与创作系统。</h1>
       <p class="hero-copy">
         这里记录 AI 编程、Vibe Coding、设计转代码和个人知识系统的真实实践。目标不是追热点，而是把想法稳定地变成可以运行、可以复用、可以产生影响的作品。
       </p>
+      <div class="hero-actions" aria-label="主要内容入口">
+        <a class="button-link primary" href="/articles/">阅读文章</a>
+        <a class="button-link" href="/collections/">浏览合集</a>
+      </div>
     </div>
-    <aside class="hero-panel">
-      <strong>当前写作方向</strong>
-      <p>Agent 工作流、系统提示、AI 调试、Cloudflare Pages、设计到代码、个人自动化。</p>
-    </aside>
   </section>
 
   <section class="section" aria-labelledby="latest-weekly">

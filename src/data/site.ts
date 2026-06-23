@@ -38,13 +38,17 @@ export type Tip = {
   body: string[];
 };
 
+/**
+ * 站点基础信息会被页面标题、RSS、页脚和 SEO 元信息复用。
+ * 修改名称或描述时，需要同步考虑导航、订阅源和搜索结果展示。
+ */
 export const siteConfig = {
-  title: 'AI 程序员的工作流笔记',
-  description: 'AI 程序员 & Vibe 编码者，记录 Agent、系统提示与高效流程的真实实践。',
+  title: '星枕AI学习笔记',
+  description: '记录 AI 编程、Agent 工作流、系统提示、设计转代码和个人知识系统的真实实践。',
   author: 'Zx',
   url: 'https://personal-ai-blog.pages.dev',
-  tagline: 'AI 程序员 & Vibe 编码者',
-  positioning: '构建 Agent、系统提示与高效流程，将想法转化为影响力。',
+  githubUrl: 'https://github.com/xingzhen-ai',
+  positioning: '构建 Agent、系统提示与高效流程，将想法转化为可以运行、可以复用的作品。',
 };
 
 export const navItems: NavItem[] = [
@@ -96,6 +100,18 @@ export const collections: Collection[] = [
 ];
 
 export const posts: Post[] = [
+  {
+    slug: 'local-proxy-codex-claude-chrome',
+    title: '不开系统代理和 TUN，单独让 Codex、Claude Code、Chrome 走代理',
+    date: '2026-06-23',
+    author: 'Zx',
+    summary: '通过本机代理端口、Codex 启动参数、Claude Code 临时环境变量和 Chrome ZeroOmega，实现 AI 工具局部代理，避免系统代理和 TUN 接管全局网络。',
+    tags: ['代理', 'Codex', 'Claude Code', 'Chrome'],
+    collection: 'knowledge-system',
+    body: [
+      'Clash Verge 只提供本机代理端口，不打开系统代理，不打开 TUN；需要代理的应用自己指定代理。',
+    ],
+  },
   {
     slug: 'agent-workflow-first-principles',
     title: '一个 Agent 工作流最先应该被设计的不是工具',
