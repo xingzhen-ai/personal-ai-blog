@@ -16,6 +16,8 @@ export type Post = {
   date: string;
   author: string;
   summary: string;
+  image?: string;
+  imageAlt?: string;
   tags: string[];
   collection: string;
   body: string[];
@@ -48,6 +50,7 @@ export const siteConfig = {
   author: 'Zx',
   url: 'https://personal-ai-blog.pages.dev',
   githubUrl: 'https://github.com/xingzhen-ai',
+  defaultSocialImage: '/images/og-default.jpg',
   positioning: '构建 Agent、系统提示与高效流程，将想法转化为可以运行、可以复用的作品。',
 };
 
@@ -106,6 +109,8 @@ export const posts: Post[] = [
     date: '2026-06-23',
     author: 'Zx',
     summary: '通过本机代理端口、Codex 启动参数、Claude Code 临时环境变量和 Chrome ZeroOmega，实现 AI 工具局部代理，避免系统代理和 TUN 接管全局网络。',
+    image: '/images/articles/local-proxy-cover.png',
+    imageAlt: '局部代理工作流封面图，展示 Codex、Claude Code 和 Chrome 分别接入本机代理端口。',
     tags: ['代理', 'Codex', 'Claude Code', 'Chrome'],
     collection: 'knowledge-system',
     body: [
@@ -264,10 +269,14 @@ export function getPostsByCollection(slug: string): Post[] {
 /**
  * 生成绝对地址。
  *
- * @param path 站内路径，允许传入带或不带开头斜杠的路径。
- * @returns 基于站点配置拼出的完整 URL。
+ * @param path 站内路径或完整 URL；站内路径允许传入带或不带开头斜杠的格式。
+ * @returns 基于站点配置拼出的完整 URL；传入完整 URL 时原样返回。
  */
 export function toAbsoluteUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) {
+    return path;
+  }
+
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   return `${siteConfig.url}${normalizedPath}`;
 }

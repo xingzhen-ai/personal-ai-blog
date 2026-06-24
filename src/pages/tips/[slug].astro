@@ -22,7 +22,7 @@ type Props = {
 const { tip } = Astro.props;
 ---
 
-<BaseLayout title={tip.title} description={tip.body[0]}>
+<BaseLayout title={tip.title} description={tip.body[0]} pageType="article" publishedTime={tip.date} tags={tip.tags}>
   <article class="prose">
     <p class="eyebrow">Tip</p>
     <h1>{tip.title}</h1>

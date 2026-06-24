@@ -22,7 +22,7 @@ type Props = {
 const { weekly } = Astro.props;
 ---
 
-<BaseLayout title={`#${weekly.issue} ${weekly.title}`} description={weekly.summary}>
+<BaseLayout title={`#${weekly.issue} ${weekly.title}`} description={weekly.summary} pageType="article" publishedTime={weekly.date}>
   <article class="prose">
     <p class="eyebrow">Issue #{weekly.issue}</p>
     <h1>{weekly.title}</h1>

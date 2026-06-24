@@ -20,16 +20,25 @@ const { entries, basePath, showIssue = false } = Astro.props;
           <time datetime={entry.date}>{entry.date}</time>
           {'issue' in entry && showIssue ? <div>Issue #{entry.issue}</div> : null}
         </div>
-        <div>
-          <h2 class="article-title">
-            <a href={`${basePath}${entry.slug}/`}>{entry.title}</a>
-          </h2>
-          {'summary' in entry ? <p class="article-summary">{entry.summary}</p> : <p class="article-summary">{entry.body[0]}</p>}
-          {'tags' in entry ? (
-            <div class="tags">
-              {entry.tags.map((tag) => <span class="tag">{tag}</span>)}
-            </div>
-          ) : null}
+        <div class={`article-entry-content ${'image' in entry && entry.image ? 'has-thumb' : ''}`}>
+          {
+            'image' in entry && entry.image ? (
+              <a class="article-thumb" href={`${basePath}${entry.slug}/`} aria-label={`阅读：${entry.title}`}>
+                <img src={entry.image} alt={entry.imageAlt ?? entry.title} width="1200" height="630" loading="lazy" />
+              </a>
+            ) : null
+          }
+          <div class="article-entry-body">
+            <h2 class="article-title">
+              <a href={`${basePath}${entry.slug}/`}>{entry.title}</a>
+            </h2>
+            {'summary' in entry ? <p class="article-summary">{entry.summary}</p> : <p class="article-summary">{entry.body[0]}</p>}
+            {'tags' in entry ? (
+              <div class="tags">
+                {entry.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            ) : null}
+          </div>
         </div>
       </article>
     ))

@@ -32,13 +32,20 @@ const markdown = markdownArticles[`../../content/articles/${post.slug}.md`];
 const articleHtml = markdown ? renderMarkdownToHtml(stripLeadingMarkdownTitle(markdown, post.title)) : '';
 ---
 
-<BaseLayout title={post.title} description={post.summary}>
+<BaseLayout title={post.title} description={post.summary} image={post.image} pageType="article" publishedTime={post.date} tags={post.tags}>
   <article class="prose">
     <p class="eyebrow">{collection?.title ?? '文章'}</p>
     <h1>{post.title}</h1>
     <p class="meta">
       <time datetime={post.date}>{post.date}</time> · {post.author}
     </p>
+    {
+      post.image ? (
+        <figure class="article-cover">
+          <img src={post.image} alt={post.imageAlt ?? post.title} width="1200" height="630" loading="eager" />
+        </figure>
+      ) : null
+    }
     <div class="tags">
       {post.tags.map((tag) => <span class="tag">{tag}</span>)}
     </div>

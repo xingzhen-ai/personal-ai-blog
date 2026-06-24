@@ -2,7 +2,7 @@
 import CollectionGrid from '@/components/CollectionGrid.astro';
 import PostList from '@/components/PostList.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { collections, posts, siteConfig, tips, weeklyIssues } from '@/data/site';
+import { collections, posts, tips, weeklyIssues } from '@/data/site';
 
 const latestWeekly = weeklyIssues[0];
 const recentPosts = posts.slice(0, 4);
@@ -11,16 +11,21 @@ const recentTips = tips.slice(0, 3);
 
 <BaseLayout>
   <section class="hero">
-    <div class="hero-content">
-      <p class="eyebrow">AI 学习、编程工作流与产品化实践</p>
-      <h1>把 AI 工具用成可复用的学习与创作系统。</h1>
-      <p class="hero-copy">
-        这里记录 AI 编程、Vibe Coding、设计转代码和个人知识系统的真实实践。目标不是追热点，而是把想法稳定地变成可以运行、可以复用、可以产生影响的作品。
-      </p>
-      <div class="hero-actions" aria-label="主要内容入口">
-        <a class="button-link primary" href="/articles/">阅读文章</a>
-        <a class="button-link" href="/collections/">浏览合集</a>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">AI 学习、编程工作流与产品化实践</p>
+        <h1>把 AI 工具用成可复用的学习与创作系统。</h1>
+        <p class="hero-copy">
+          这里记录 AI 编程、Vibe Coding、设计转代码和个人知识系统的真实实践。目标不是追热点，而是把想法稳定地变成可以运行、可以复用、可以产生影响的作品。
+        </p>
+        <div class="hero-actions" aria-label="主要内容入口">
+          <a class="button-link primary" href="/articles/">阅读文章</a>
+          <a class="button-link" href="/collections/">浏览合集</a>
+        </div>
       </div>
+      <figure class="hero-visual">
+        <img src="/images/hero-seville-street.jpg" alt="阳光下的街道、棕榈树和建筑立面" width="3792" height="3792" loading="eager" />
+      </figure>
     </div>
   </section>
 
